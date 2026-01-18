@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe - Digital Spraying Reimagined</title>
+    <meta name="description" content="The ultimate digital spraying experience for Nigerian weddings and parties.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Dark Mode Overrides for Landing Page */
+        :root {
+            --text-primary: #FFFFFF;
+            --text-secondary: rgba(255, 255, 255, 0.9);
+            --text-muted: rgba(255, 255, 255, 0.6);
+            --border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .landing-hero {
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 140px var(--space-lg) var(--space-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .landing-hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100vw;
+            height: 100vw;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: 30px;
+            margin-bottom: var(--space-md);
+            backdrop-filter: blur(5px);
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: var(--space-md);
+            background: linear-gradient(135deg, #fff 0%, #ccc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            position: relative;
+            z-index: 1;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .hero-title span {
+            color: var(--gold);
+            -webkit-text-fill-color: var(--gold);
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto var(--space-xl);
+            line-height: 1.6;
+            animation: fadeInUp 0.8s ease-out 0.4s backwards;
+        }
+
+        .cta-container {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            animation: fadeInUp 0.8s ease-out 0.6s backwards;
+        }
+
+        .phone-mockup {
+            margin-top: 60px;
+            width: 280px;
+            height: 560px;
+            background: #000;
+            border-radius: 40px;
+            border: 8px solid rgba(255, 255, 255, 0.15);
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(212, 175, 55, 0.1);
+            overflow: hidden;
+            animation: fadeInUp 1s ease-out 0.8s backwards;
+        }
+
+        .phone-screen {
+            width: 100%;
+            height: 100%;
+            background: url('landing-screen.jpg') center/cover;
+            /* Placeholder */
+            background-color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 30px;
+            border-radius: 20px;
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            color: var(--gold);
+            margin-bottom: 10px;
+            font-weight: 700;
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+        }
+
+        .feature-desc {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 0.95rem;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body style="background: #050505;">
+
+    <!-- Navbar -->
+    <nav
+        style="padding: 24px; position: absolute; top:0; left:0; width:100%; z-index:10; display:flex; justify-content:space-between; align-items:center;">
+        <div style="font-family: var(--font-display); font-size: 1.5rem; color: #fff; font-weight: 700;">Vibe</div>
+        <a href="app.html" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">Join Party</a>
+    </nav>
+
+    <!-- Hero -->
+    <section class="landing-hero">
+        <div class="hero-badge">✨ The Future of Owambe</div>
+
+        <h1 class="hero-title">
+            Turn Digital Transfers into <br> <span>Real-Life party Hype</span>
+        </h1>
+
+        <p class="hero-subtitle">
+            Instantly trigger smoke, confetti, and bubbles. The ultimate party flex.
+        </p>
+
+        <div class="cta-container">
+            <a href="app.html" class="btn btn-primary btn-lg">Start Spraying</a>
+            <a href="#" class="btn btn-outline btn-lg" style="border-color: rgba(255,255,255,0.2); color: #fff;">Watch
+                Demo</a>
+        </div>
+
+        <div class="phone-mockup">
+            <div class="phone-screen">
+                <!-- Simple UI Mockup inside phone -->
+                <div style="text-align:center; width:100%;">
+                    <div style="font-size:3rem; margin-bottom:20px;">🎉</div>
+                    <div style="color:#fff; font-weight:bold; font-size:1.2rem;">Vibe App</div>
+                    <div style="margin-top:10px; color:var(--gold);">Live Demo</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Problem -->
+    <section style="background: #030303; padding-top: 60px;">
+        <div style="text-align: center; padding: 0 20px;">
+            <h2 style="color: #fff; margin-bottom: 10px;">The "Owambe" Problem</h2>
+            <p style="color: var(--text-secondary);">Why the current situation is annoying.</p>
+        </div>
+        <div class="feature-grid" style="padding-top: 40px;">
+            <div class="feature-card">
+                <div class="feature-icon">🛑</div>
+                <h3 class="feature-title">EFCC is Watching</h3>
+                <p class="feature-desc">You are scared to spray cash because of arrests. Don't risk it.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💸</div>
+                <h3 class="feature-title">Cash is Scarce</h3>
+                <p class="feature-desc">Guests struggle to find mint notes at ATMs. It's a hassle.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">😴</div>
+                <h3 class="feature-title">Transfers are Boring</h3>
+                <p class="feature-desc">Sending money to an account number is silent and has no "swag".</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Solution -->
+    <section style="background: #0a0a0a; padding-top: 60px;">
+        <div style="text-align: center; padding: 0 20px;">
+            <h2 style="color: #fff; margin-bottom: 10px;">The Vibe Solution</h2>
+            <p style="color: var(--text-secondary);">We connect your guest's phone directly to the party lights.
+                Everyone feels the party.</p>
+        </div>
+        <div class="feature-grid" style="padding-top: 40px;">
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3 class="feature-title">They Spray on Phone</h3>
+                <p class="feature-desc">Guests send money safely via our web app.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💨</div>
+                <h3 class="feature-title">It Sprays in Real Life</h3>
+                <p class="feature-desc">The moment they pay, BOOM! Our machines blast smoke, confetti, and bubbles.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🏆</div>
+                <h3 class="feature-title">Everyone Sees It</h3>
+                <p class="feature-desc">Their name and party effect flash on the Big Screen Leaderboard.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits -->
+    <section style="background: #030303; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 60px;">
+        <div style="text-align: center; padding: 0 20px;">
+            <h2 style="color: #fff; margin-bottom: 10px;">Why Vibe?</h2>
+            <p style="color: var(--text-secondary);">The premium party standard.</p>
+        </div>
+        <div class="feature-grid" style="padding-top: 40px;">
+            <div class="feature-card">
+                <div class="feature-icon">👮‍♂️</div>
+                <h3 class="feature-title">100% EFCC Compliant</h3>
+                <p class="feature-desc">No Naira abuse. No stomping on cash. It is fully digital and legal.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🎉</div>
+                <h3 class="feature-title">Unforgettable Hype</h3>
+                <p class="feature-desc">Give your guests the "Celebrity Treatment." When they spend big, the room reacts
+                    big.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h3 class="feature-title">Zero Theft</h3>
+                <p class="feature-desc">You get a full spreadsheet of exactly who gave what. No more ushers stealing.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section style="background: #0a0a0a; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 60px;">
+        <div style="text-align: center; padding: 0 20px; padding-top: 60px;">
+            <h2 style="color: #fff; margin-bottom: 10px;">Simple Setup, Massive Impact</h2>
+            <p style="color: var(--text-secondary);">Get started in 3 simple steps.</p>
+        </div>
+        <div class="feature-grid" style="padding-top: 40px;">
+            <div class="feature-card">
+                <div class="feature-icon">1️⃣</div>
+                <h3 class="feature-title">We Setup</h3>
+                <p class="feature-desc">We install our Smart Controllers, Fog Machines, Screens, and much more.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">2️⃣</div>
+                <h3 class="feature-title">Guests Scan</h3>
+                <p class="feature-desc">We place QR codes on every table. Or just log in via our website. No app
+                    download required.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">3️⃣</div>
+                <h3 class="feature-title">The Party Starts</h3>
+                <p class="feature-desc">Guests buy "Vibe Coins" and start controlling the action. You sit back and
+                    receive funds.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section
+        style="padding: 100px 20px; text-align: center; background: linear-gradient(180deg, #0a0a0a 0%, #000 100%); border-top: 1px solid rgba(255,255,255,0.05);">
+        <div style="max-width: 600px; margin: 0 auto;">
+            <h2 style="color: #fff; margin-bottom: 20px;">Planning an Event?</h2>
+            <p style="color: var(--text-secondary); margin-bottom: 30px; font-size: 1.1rem;">
+                Bring the ultimate vibe to your wedding or party. Special packages for Event Planners.
+            </p>
+            <a href="mailto:book@vibe.ng" class="btn btn-primary" style="padding: 14px 40px; font-size: 1.1rem;">Contact
+                Us to Book</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="padding: 40px; text-align: center; border-top: 1px solid rgba(255,255,255,0.05); color: #666;">
+        <p>&copy; 2026 Vibe App. All rights reserved.</p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vibe - Coin Shop</title>
+    <meta name="description" content="Buy coins to trigger party effects!">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎉%3C/text%3E%3C/svg%3E">
+</head>
+
+<body>
+    <div class="bg-animated"></div>
+
+    <!-- Sticky Header -->
+    <header class="header" id="stickyHeader">
+        <div class="header-content">
+            <div class="header-user">
+                <div class="header-avatar-sm" id="headerAvatar">G</div>
+                <div><strong id="userName">Guest</strong></div>
+            </div>
+            <div class="header-brand">
+                <span class="text-gold"
+                    style="font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; letter-spacing: 1px;">Vibe</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="page page-with-nav">
+        <div class="container">
+
+
+
+            <!-- Header -->
+            <!-- Wallet Card -->
+            <div class="user-card-premium mb-xl animate-enter delay-1"
+                style="min-height: auto; padding-bottom: var(--space-lg); margin-top: 20px;">
+                <div class="card-glow"></div>
+                <div class="user-info mb-md">
+                    <div class="user-details">
+                        <div class="user-title" style="margin-bottom:0;">My Wallet 💳</div>
+                        <h1 class="user-name" style="font-size: 2.2rem; display: flex; align-items: center; gap: 8px;">
+                            <span class="text-gold">₵</span>
+                            <span id="currentBalance">0</span>
+                        </h1>
+                    </div>
+                </div>
+                <p
+                    style="font-size: 0.85rem; color: rgba(255,255,255,0.7); display: flex; align-items: center; gap: 6px;">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="var(--green)">
+                        <path
+                            d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
+                    </svg>
+                    Secure • Instant Credit
+                </p>
+            </div>
+
+            <!-- Bundle Cards -->
+            <div class="bundle-list animate-enter delay-2">
+
+                <!-- Starter Pack -->
+                <div class="bundle-card" data-bundle="starter" data-price="2000" data-coins="10">
+                    <div class="bundle-info">
+                        <h3>🎟️ Starter Pack</h3>
+                        <p>Perfect for first-timers</p>
+                    </div>
+                    <div class="bundle-price">
+                        <div class="amount">₦2,000</div>
+                        <div class="coins">10 Coins</div>
+                    </div>
+                </div>
+
+                <!-- Big Boy Pack -->
+                <div class="bundle-card popular" data-bundle="bigboy" data-price="10000" data-coins="55">
+                    <span class="bundle-badge">Popular</span>
+                    <div class="bundle-info">
+                        <h3>🔥 Big Boy Pack</h3>
+                        <p>Best value for regulars</p>
+                    </div>
+                    <div class="bundle-price">
+                        <div class="amount">₦10,000</div>
+                        <div class="coins">55 Coins</div>
+                    </div>
+                </div>
+
+                <!-- Chairman Pack -->
+                <div class="bundle-card chairman" data-bundle="chairman" data-price="50000" data-coins="300">
+                    <span class="bundle-badge">VIP</span>
+                    <div class="bundle-info">
+                        <h3>👑 Chairman Pack</h3>
+                        <p>Dominate the leaderboard</p>
+                    </div>
+                    <div class="bundle-price">
+                        <div class="amount">₦50,000</div>
+                        <div class="coins">300 Coins</div>
+                    </div>
+                </div>
+
+                <!-- Whale Pack -->
+                <div class="bundle-card" data-bundle="whale" data-price="100000" data-coins="700">
+                    <div class="bundle-info">
+                        <h3>🐋 Whale Pack</h3>
+                        <p>Make a splash!</p>
+                    </div>
+                    <div class="bundle-price">
+                        <div class="amount">₦100,000</div>
+                        <div class="coins">700 Coins</div>
+                    </div>
+                </div>
+
+                <!-- Tycoon Pack -->
+                <div class="bundle-card" data-bundle="tycoon" data-price="1000000" data-coins="8000">
+                    <div class="bundle-info">
+                        <h3>🏭 Tycoon Pack</h3>
+                        <p>Own the party.</p>
+                    </div>
+                    <div class="bundle-price">
+                        <div class="amount">₦1m</div>
+                        <div class="coins">8,000 Coins</div>
+                    </div>
+                </div>
+
+                <!-- Owner Pack -->
+                <div class="bundle-card" data-bundle="owner" data-price="10000000" data-coins="100000">
+                    <span class="bundle-badge"
+                        style="background:linear-gradient(45deg, #FFD700, #FFF, #FFD700); color:#000; font-weight:800; border:1px solid #fff;">THE
+                        OWNER</span>
+                    <div class="bundle-info">
+                        <h3>🤴 Owner Pack</h3>
+                        <p>Legendary Status.</p>
+                    </div>
+                    <div class="bundle-price">
+                        <div class="amount">₦10m</div>
+                        <div class="coins">100k Coins</div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Trust & Payment Methods -->
+            <div class="trust-section text-center mb-xl animate-enter delay-3">
+                <div class="trust-badge mb-sm"
+                    style="display:inline-flex; align-items:center; gap:8px; padding:8px 16px; background:rgba(0,0,0,0.05); border-radius:20px;">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="#2dbd6e">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                    <span style="font-size:0.8rem; font-weight:600; color:var(--text-secondary);">Secured by
+                        Paystack</span>
+                </div>
+                <div class="payment-icons" style="display:flex; justify-content:center; gap:12px; opacity:0.6;">
+                    <!-- Visa -->
+                    <svg width="32" height="20" viewBox="0 0 32 20" fill="none">
+                        <rect width="32" height="20" rx="4" fill="#1A1F71" />
+                        <path d="M13 14H15.5L17 6H14.5L13 14Z" fill="white" />
+                        <text x="4" y="14" font-family="Arial" font-size="10" fill="white" font-weight="bold">V</text>
+                    </svg>
+                    <!-- Mastercard -->
+                    <svg width="32" height="20" viewBox="0 0 32 20" fill="none">
+                        <rect width="32" height="20" rx="4" fill="#222" />
+                        <circle cx="11" cy="10" r="6" fill="#EB001B" />
+                        <circle cx="21" cy="10" r="6" fill="#F79E1B" />
+                    </svg>
+                    <!-- Verve -->
+                    <svg width="32" height="20" viewBox="0 0 32 20" fill="none">
+                        <rect width="32" height="20" rx="4" fill="#FFF" stroke="#E2E8F0" />
+                        <text x="16" y="14" text-anchor="middle" font-family="Arial" font-size="8" fill="#C1272D"
+                            font-weight="bold">VERVE</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    </div>
+
+    <!-- Payment Confirmation Modal -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal">
+            <div class="modal-icon">💳</div>
+            <h2>Confirm Purchase</h2>
+            <p>You are about to pay <strong id="paymentAmount">₦0</strong> for <strong id="paymentCoins">0</strong>
+                coins.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-danger" onclick="closeModal('paymentModal')">Cancel</button>
+                <button class="btn btn-success" id="confirmPaymentBtn">Proceed</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Success Modal -->
+    <div class="modal-overlay" id="paymentSuccessModal">
+        <div class="modal">
+            <div class="success-checkmark">
+                <svg viewBox="0 0 24 24">
+                    <polyline points="20 6 9 17 4 12" />
+                </svg>
+            </div>
+            <h2>Payment Successful!</h2>
+            <p><strong id="coinsAdded">0</strong> coins have been added to your account.</p>
+            <button class="btn btn-primary btn-full" onclick="window.location.href='dashboard.html'">
+                Start Spraying! 💸
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Home</span>
+        </a>
+        <a href="shop.html" class="nav-item active">
+            <svg viewBox="0 0 24 24">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span>Shop</span>
+        </a>
+        <a href="leaderboard.html" class="nav-item">
+            <svg viewBox="0 0 24 24">
+                <path d="M6 9H18V21H6z" stroke-width="2"></path>
+                <path d="M6 18H18" stroke-width="2"></path>
+                <path d="M10 9V5c0-1.1.9-2 2-2s2 .9 2 2v4"></path>
+                <path d="M12 21v2"></path>
+                <path d="M8 23h8"></path>
+            </svg>
+            <span>Rank</span>
+        </a>
+    </nav>
+
+    <script src="app.js"></script>
+    <script>
+        // Update balance display
+        document.getElementById('currentBalance').textContent = VibeApp.getUser()?.coins || 0;
+
+        // Bundle selection
+        let selectedBundle = null;
+
+        document.querySelectorAll('.bundle-card').forEach(card => {
+            card.addEventListener('click', () => {
+                selectedBundle = {
+                    name: card.dataset.bundle,
+                    price: parseInt(card.dataset.price),
+                    coins: parseInt(card.dataset.coins)
+                };
+
+                document.getElementById('paymentAmount').textContent = '₦' + selectedBundle.price.toLocaleString();
+                document.getElementById('paymentCoins').textContent = selectedBundle.coins;
+                openModal('paymentModal');
+            });
+        });
+
+        // Confirm payment
+        document.getElementById('confirmPaymentBtn').addEventListener('click', () => {
+            closeModal('paymentModal');
+            showLoading();
+
+            // Simulate payment processing
+            setTimeout(() => {
+                VibeApp.addCoins(selectedBundle.coins);
+                document.getElementById('currentBalance').textContent = VibeApp.getUser()?.coins || 0;
+                document.getElementById('coinsAdded').textContent = selectedBundle.coins;
+                hideLoading();
+                openModal('paymentSuccessModal');
+
+                // Play sound effect
+                try {
+                    const audio = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdH2Onp2ckYh4aWludYaVnpuZjoZ7c29ua3B6iJOdnpqRiX5ybWppcH2MmZ+em5KIe3JramtxfouZn56bkod7cWppa3J/jZqfnpqRh3pxaWlrc4COm5+dmZGGem9oaGpzgY+cn56YkIV5b2hoaXOBkJyfnZePhHhvZ2hpc4KRnZ+dlY6DeG5nZ2lzg5KenZyUjIF3bmZnaXSEkp6dnJOLgHZtZmZpdIWTnp2bkoqAdWxlZmh1hpSenpuRiX50a2VlZ3aHlZ+empCIfnNrZGVneIiWn52ZjoZ9cmplZWd5iZefnJiNhXxxa2RkZnqKmJ+bloyEe3BqY2NmeoqYn5uVi4N6b2ljY2Z7i5mfmpSKgnh');
+                    audio.volume = 0.3;
+                    audio.play();
+                } catch (e) { }
+            }, 1500);
+        });
+    </script>
+</body>
+
+</html>

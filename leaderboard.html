@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vibe - Leaderboard</title>
+    <meta name="description" content="See who's leading the party!">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏆%3C/text%3E%3C/svg%3E">
+</head>
+
+<body class="leaderboard-page">
+    <div class="leaderboard-bg"></div>
+
+    <div class="page" style="padding-bottom: 80px;">
+        <div class="container" style="max-width: 800px;">
+
+            <!-- Header -->
+            <div class="text-center" style="padding-top: var(--space-xl);">
+                <h1 class="logo-main" style="font-size: 3rem;">Vibe</h1>
+                <p class="text-secondary" style="margin-top: var(--space-sm); font-size: 1.1rem;">
+                    🏆 Top Sprayers
+                </p>
+            </div>
+
+            <!-- Podium -->
+            <div class="podium">
+
+                <!-- 2nd Place -->
+                <div class="podium-place second">
+                    <div class="podium-avatar">👤</div>
+                    <div class="podium-name" id="name2">Big Stepper Tolu</div>
+                    <div class="podium-score" id="score2">8,500</div>
+                    <div class="podium-stand">2</div>
+                </div>
+
+                <!-- 1st Place -->
+                <div class="podium-place first">
+                    <div class="podium-avatar">👑</div>
+                    <div class="podium-name" id="name1">VIP Okeke</div>
+                    <div class="podium-score" id="score1">12,400</div>
+                    <div class="podium-stand">1</div>
+                </div>
+
+                <!-- 3rd Place -->
+                <div class="podium-place third">
+                    <div class="podium-avatar">👤</div>
+                    <div class="podium-name" id="name3">Stepper Dede</div>
+                    <div class="podium-score" id="score3">6,200</div>
+                    <div class="podium-stand">3</div>
+                </div>
+
+            </div>
+
+            <!-- Leaderboard List (4-10) -->
+            <div class="leaderboard-list" id="leaderboardList">
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank">4</div>
+                    <div class="leaderboard-name">Vibe Chukwu</div>
+                    <div class="leaderboard-score">4,800</div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank">5</div>
+                    <div class="leaderboard-name">Vibe Adebayo</div>
+                    <div class="leaderboard-score">3,600</div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank">6</div>
+                    <div class="leaderboard-name">Vibe Musa</div>
+                    <div class="leaderboard-score">2,900</div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank">7</div>
+                    <div class="leaderboard-name">Vibe Grace</div>
+                    <div class="leaderboard-score">2,400</div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank">8</div>
+                    <div class="leaderboard-name">Vibe David</div>
+                    <div class="leaderboard-score">1,800</div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank">9</div>
+                    <div class="leaderboard-name">Vibe Peace</div>
+                    <div class="leaderboard-score">1,200</div>
+                </div>
+                <div class="leaderboard-item">
+                    <div class="leaderboard-rank">10</div>
+                    <div class="leaderboard-name">Vibe Tony</div>
+                    <div class="leaderboard-score">950</div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Activity Marquee -->
+    <div class="marquee-container">
+        <div class="marquee" id="marquee">
+            <div class="marquee-item">🌫️ <strong>Chief Okeke</strong> just triggered the Fog Blast!</div>
+            <div class="marquee-item">🎉 <strong>Madam Stella</strong> contributed 100 coins to Confetti!</div>
+            <div class="marquee-item">🫧 <strong>Engr. Chukwu</strong> sent a Bubble Storm!</div>
+            <div class="marquee-item">📢 <strong>Dr. Adebayo</strong> hit the Hype Horn!</div>
+            <div class="marquee-item">💰 <strong>Alhaji Musa</strong> just bought the Chairman Pack!</div>
+            <div class="marquee-item">🌫️ <strong>Chief Okeke</strong> just triggered the Fog Blast!</div>
+            <div class="marquee-item">🎉 <strong>Madam Stella</strong> contributed 100 coins to Confetti!</div>
+            <div class="marquee-item">🫧 <strong>Engr. Chukwu</strong> sent a Bubble Storm!</div>
+            <div class="marquee-item">📢 <strong>Dr. Adebayo</strong> hit the Hype Horn!</div>
+            <div class="marquee-item">💰 <strong>Alhaji Musa</strong> just bought the Chairman Pack!</div>
+        </div>
+    </div>
+
+
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <svg viewBox="0 0 24 24">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span>Home</span>
+        </a>
+        <a href="shop.html" class="nav-item">
+            <svg viewBox="0 0 24 24">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span>Shop</span>
+        </a>
+        <a href="leaderboard.html" class="nav-item active">
+            <svg viewBox="0 0 24 24">
+                <path d="M6 9H18V21H6z" stroke-width="2"></path>
+                <path d="M6 18H18" stroke-width="2"></path>
+                <path d="M10 9V5c0-1.1.9-2 2-2s2 .9 2 2v4"></path>
+                <path d="M12 21v2"></path>
+                <path d="M8 23h8"></path>
+            </svg>
+            <span>Rank</span>
+        </a>
+    </nav>
+
+    <script>
+        // Auto-refresh simulation (in production, this would be WebSocket)
+        function simulateActivity() {
+            const activities = [
+                { emoji: '🌫️', name: 'Chief Okeke', action: 'triggered the Fog Blast!' },
+                { emoji: '🎉', name: 'Madam Stella', action: 'contributed 50 coins to Confetti!' },
+                { emoji: '🫧', name: 'Lady Grace', action: 'sent a Bubble Storm!' },
+                { emoji: '📢', name: 'Pastor David', action: 'hit the Hype Horn!' },
+                { emoji: '💰', name: 'Alhaji Musa', action: 'bought the Big Boy Pack!' },
+                { emoji: '🌫️', name: 'Dr. Adebayo', action: 'triggered the Fog Blast!' },
+                { emoji: '🫧', name: 'Uncle Tony', action: 'sent a Bubble Storm!' },
+            ];
+
+            const randomActivity = activities[Math.floor(Math.random() * activities.length)];
+            console.log(`${randomActivity.emoji} ${randomActivity.name} ${randomActivity.action}`);
+        }
+
+        // Simulate updates every 5 seconds
+        setInterval(simulateActivity, 5000);
+    </script>
+</body>
+
+</html>

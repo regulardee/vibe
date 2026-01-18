@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Vibe - Join the Party</title>
+    <meta name="description" content="Join the celebration! Spray, trigger effects, and vibe with the party.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🎉%3C/text%3E%3C/svg%3E">
+</head>
+
+<body>
+    <div class="bg-animated"></div>
+
+    <div class="page">
+        <div class="container" style="display: flex; flex-direction: column; justify-content: center; flex: 1;">
+
+            <!-- Hero Section -->
+            <div class="hero mb-xl" style="text-align: center; margin-top: var(--space-xl); position: relative;">
+                <div class="hero-visual"
+                    style="margin-bottom: var(--space-lg); position: relative; height: 120px; display: flex; align-items: center; justify-content: center;">
+                    <div style="font-size: 5rem; animation: floatBg 4s ease-in-out infinite;">🎉</div>
+                    <div
+                        style="position: absolute; left: 20%; top: 10%; font-size: 2.5rem; animation: floatBg 5s ease-in-out infinite 0.5s;">
+                        🍾</div>
+                    <div
+                        style="position: absolute; right: 20%; bottom: 10%; font-size: 3rem; animation: floatBg 4.5s ease-in-out infinite 1s;">
+                        💸</div>
+                </div>
+
+                <h1 class="logo-main" style="margin-bottom: var(--space-sm);">Vibe</h1>
+                <p class="text-secondary"
+                    style="font-size: 1.1rem; max-width: 300px; margin: 0 auto; line-height: 1.5;">
+                    The ultimate party companion. Spray money, trigger effects, and own the stage.
+                </p>
+            </div>
+
+            <!-- Feature Pills -->
+            <div class="features-row mb-xl" style="display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+                <span
+                    style="background: rgba(212, 175, 55, 0.1); color: var(--gold-dark); padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">✨
+                    Live Effects</span>
+                <span
+                    style="background: rgba(16, 185, 129, 0.1); color: var(--success); padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">🏆
+                    Leaderboard</span>
+                <span
+                    style="background: rgba(59, 130, 246, 0.1); color: #3B82F6; padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;">🎵
+                    DJ Requests</span>
+            </div>
+
+            <!-- Registration Card -->
+            <div class="card">
+                <h2 class="text-center mb-lg" style="font-size: 1.5rem;">Join the Party</h2>
+
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label class="form-label" for="partyCode">Party Code</label>
+                        <div style="position: relative;">
+                            <span style="position: absolute; left: 14px; top: 14px; font-size: 1.1rem;">🎟️</span>
+                            <input type="text" id="partyCode" class="form-input" placeholder="e.g. ade & olu 2026"
+                                required autocomplete="off" style="padding-left: 48px;">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="name">Your Name</label>
+                        <div style="position: relative;">
+                            <span style="position: absolute; left: 14px; top: 14px; font-size: 1.1rem;">👤</span>
+                            <input type="text" id="name" class="form-input" placeholder="Enter your name" required
+                                autocomplete="name" style="padding-left: 48px;">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="phone">Phone Number</label>
+                        <div style="position: relative;">
+                            <span style="position: absolute; left: 14px; top: 14px; font-size: 1.1rem;">📱</span>
+                            <input type="tel" id="phone" class="form-input" placeholder="08012345678" required
+                                autocomplete="tel" pattern="[0-9]{11}" style="padding-left: 48px;">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-full" id="enterBtn"
+                        style="height: 54px; font-size: 1.1rem;">
+                        <span>Get Started</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </form>
+
+                <!-- How it Works -->
+                <div class="text-center" style="margin-top: var(--space-lg);">
+                    <a href="#" class="link link-muted" id="howItWorksLink">How does this work?</a>
+                </div>
+
+                <div class="helper-text" id="howItWorks">
+                    <p><strong>Welcome to Vibe!</strong></p>
+                    <p style="margin-top: var(--space-sm);">1. Enter your party code (ask the host!)</p>
+                    <p>2. Register with your name and phone number</p>
+                    <p>3. Get your unique Party Pass (4-digit PIN)</p>
+                    <p>4. Buy coins and trigger real effects on stage!</p>
+                    <p>5. Compete on the leaderboard to be the "Chairman"</p>
+                </div>
+            </div>
+
+            <!-- Login Link -->
+            <div class="text-center" style="margin-top: var(--space-xl);">
+                <p class="link-muted">Already have a Party Pass?</p>
+                <a href="login.html" class="link" style="font-size: 1rem; font-weight: 600;">Login Here</a>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Party Pass Modal -->
+    <div class="modal-overlay" id="passModal">
+        <div class="modal">
+            <div class="modal-icon">🎫</div>
+            <h2>Your Party Pass</h2>
+            <p>Save this PIN to access your account later</p>
+            <div class="modal-pin" id="generatedPin">- - - -</div>
+            <button class="btn btn-primary btn-full" id="continueBtn">
+                I've saved it, Let's Go!
+            </button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
